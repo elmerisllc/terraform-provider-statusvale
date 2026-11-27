@@ -1,0 +1,1 @@
+terraform import statusvale_webhook.ops 9d1c2e4f6a8b0c3d/whk_5a1b2c3d4e5f6a7b8c9d   # <product id or slug>/<webhook id>; the secret is not imported (the API never returns it), the next apply sends the configured one

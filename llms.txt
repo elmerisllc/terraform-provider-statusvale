@@ -1,0 +1,23 @@
+# Terraform provider for Status Vale
+
+> Manage Status Vale (hosted status pages with uptime probes and webhooks, https://statusvale.com) from Terraform: status pages with custom domains, services, HTTP probes, signed webhooks. Registry source: elmerisllc/statusvale (Registry listing pending; install a signed release by hand, see the README).
+
+## Start here
+- [README](README.md): install (without the Registry, with signature check), authentication, resources, things to know
+- [Provider configuration](docs/index.md)
+
+## Resources
+- [statusvale_product](docs/resources/product.md): a status page and its probe rule
+- [statusvale_custom_domain](docs/resources/custom_domain.md): the page's custom domain (Status Vale does not manage DNS: you create the `dns_record` in your own DNS wherever it is hosted; the number of custom domains is limited by the account's domain packages)
+- [statusvale_service](docs/resources/service.md): a service on the page; `status_source` self or probes; `status` is read-only
+- [statusvale_probe](docs/resources/probe.md): standard or premium HTTP check from one to five locations (plan_limit and location_unavailable errors explained)
+- [statusvale_webhook](docs/resources/webhook.md): webhook for service status changes, signed with RFC 9421 and RFC 9530; you choose the required `secret`, it is never returned
+
+## Data sources
+- [statusvale_product](docs/data-sources/product.md), [statusvale_products](docs/data-sources/products.md), [statusvale_service](docs/data-sources/service.md), [statusvale_services](docs/data-sources/services.md), [statusvale_probe_locations](docs/data-sources/probe_locations.md), [statusvale_billing](docs/data-sources/billing.md) (custom domain allowance and probe packs)
+
+## Examples
+- [examples/](examples/): complete configurations for every resource
+
+## Optional
+- [CONTRIBUTING](CONTRIBUTING.md), [SUPPORT](SUPPORT.md), [SECURITY](SECURITY.md), [CHANGELOG](CHANGELOG.md)
