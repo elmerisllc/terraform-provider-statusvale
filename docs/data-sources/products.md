@@ -40,9 +40,11 @@ Read-Only:
 - `domain_registration` (Attributes) Registration of the custom domain (null without a domain). (see [below for nested schema](#nestedatt--products--domain_registration))
 - `id` (String) Product id.
 - `name` (String) Display name.
+- `logo_url` (String) https URL of the page logo, null when there is none.
 - `probe_rules` (Attributes) The page's status rule for probe-driven services. (see [below for nested schema](#nestedatt--products--probe_rules))
 - `slug` (String) Product slug.
 - `url` (String) The page's URL: the custom domain once it is active, else the address.
+- `website_url` (String) https URL of the website the page links back to, null when there is none.
 
 <a id="nestedatt--products--dns_record"></a>
 ### Nested Schema for `products.dns_record`

@@ -265,6 +265,7 @@ func (f *fakeAPI) createProduct(w http.ResponseWriter, body map[string]any, out 
 	if pr, ok := body["probeRules"].(map[string]any); ok {
 		p["probe_rules"] = map[string]any{"confirmations": pr["confirmations"]}
 	}
+	p["logo_url"], p["website_url"] = body["logoUrl"], body["websiteUrl"]
 	f.products[p["id"].(string)] = p
 	out(201, f.productView(p))
 }
@@ -285,6 +286,11 @@ func (f *fakeAPI) productRoutes(w http.ResponseWriter, m string, seg []string, p
 		}
 		if v, ok := body["address"].(string); ok {
 			prod["address"] = v
+		}
+		for k, to := range map[string]string{"logoUrl": "logo_url", "websiteUrl": "website_url"} {
+			if v, ok := body[k]; ok {
+				prod[to] = v
+			}
 		}
 		if pr, ok := body["probeRules"].(map[string]any); ok {
 			prod["probe_rules"] = map[string]any{"confirmations": pr["confirmations"]}

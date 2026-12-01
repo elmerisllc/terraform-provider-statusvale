@@ -2,6 +2,10 @@
 
 All notable changes to this provider. The format follows [Keep a Changelog](https://keepachangelog.com/), versions follow [Semantic Versioning](https://semver.org/).
 
+## Unreleased
+
+- `statusvale_product`: new optional arguments `logo_url` and `website_url` (https URLs): the page shows the logo before its name and a "Back to <host>" link; removing an argument removes the setting. The `statusvale_product` and `statusvale_products` data sources return both (null when unset).
+
 ## 0.1.0 - 2026-11-27
 
 First release:

@@ -36,6 +36,8 @@ type productModel struct {
 	Address     types.String `tfsdk:"address"`
 	Description types.String `tfsdk:"description"`
 	ProbeRules  types.Object `tfsdk:"probe_rules"`
+	LogoURL     types.String `tfsdk:"logo_url"`
+	WebsiteURL  types.String `tfsdk:"website_url"`
 	AddressURL  types.String `tfsdk:"address_url"`
 }
 
@@ -79,6 +81,8 @@ func (r *productResource) Schema(_ context.Context, _ resource.SchemaRequest, re
 					},
 				},
 			},
+			"logo_url":    schema.StringAttribute{Optional: true, Description: "https URL of the page logo (png, jpg, svg or webp, up to 2,048 characters, no credentials). Shown before the page name. Use an image that reads on both the light and the dark theme. Remove the argument to remove the logo."},
+			"website_url": schema.StringAttribute{Optional: true, Description: "https URL of your own website (up to 2,048 characters, no credentials). The page shows a \"Back to <host>\" link to it. Remove the argument to remove the link."},
 			"address_url": schema.StringAttribute{Computed: true, Description: "`https://<address>.statusvale.com`."},
 		},
 	}
@@ -96,7 +100,17 @@ func (m *productModel) fill(p *client.Product) {
 	m.Address = types.StringValue(p.Address)
 	m.Description = types.StringValue(p.Description)
 	m.ProbeRules = types.ObjectValueMust(probeRulesTypes, map[string]attr.Value{"confirmations": types.Int64Value(p.ProbeRules.Confirmations)})
+	m.LogoURL = ptrString(p.LogoURL)
+	m.WebsiteURL = ptrString(p.WebsiteURL)
 	m.AddressURL = types.StringValue(p.AddressURL)
+}
+
+// nullableString is the value for a PATCH field: the string, or JSON null (which removes the setting) when the argument is not set.
+func nullableString(s types.String) any {
+	if s.IsNull() || s.IsUnknown() {
+		return nil
+	}
+	return s.ValueString()
 }
 
 func confirmations(ctx context.Context, o types.Object) int64 {
@@ -116,6 +130,12 @@ func (r *productResource) Create(ctx context.Context, req resource.CreateRequest
 		return
 	}
 	body := map[string]any{"name": plan.Name.ValueString(), "description": plan.Description.ValueString(), "probeRules": map[string]any{"confirmations": confirmations(ctx, plan.ProbeRules)}}
+	if !plan.LogoURL.IsNull() {
+		body["logoUrl"] = plan.LogoURL.ValueString()
+	}
+	if !plan.WebsiteURL.IsNull() {
+		body["websiteUrl"] = plan.WebsiteURL.ValueString()
+	}
 	if !plan.Slug.IsUnknown() && !plan.Slug.IsNull() {
 		body["slug"] = plan.Slug.ValueString()
 	}
@@ -158,6 +178,8 @@ func (r *productResource) Update(ctx context.Context, req resource.UpdateRequest
 		return
 	}
 	body := map[string]any{"name": plan.Name.ValueString(), "description": plan.Description.ValueString(), "probeRules": map[string]any{"confirmations": confirmations(ctx, plan.ProbeRules)}}
+	body["logoUrl"] = nullableString(plan.LogoURL)
+	body["websiteUrl"] = nullableString(plan.WebsiteURL)
 	if !plan.Address.IsUnknown() && !plan.Address.IsNull() && !plan.Address.Equal(st.Address) {
 		body["address"] = plan.Address.ValueString()
 	}

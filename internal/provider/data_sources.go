@@ -34,6 +34,8 @@ func productComputedAttrs() map[string]schema.Attribute {
 		"probe_rules": schema.SingleNestedAttribute{Computed: true, Description: "The page's status rule for probe-driven services.", Attributes: map[string]schema.Attribute{
 			"confirmations": schema.Int64Attribute{Computed: true, Description: "Consecutive checks that turn a probe location down or up (1 to 10)."},
 		}},
+		"logo_url":    str("https URL of the page logo, null when there is none."),
+		"website_url": str("https URL of the website the page links back to, null when there is none."),
 		"url":         str("The page's URL: the custom domain once it is active, else the address."),
 		"address_url": str("`https://<address>.statusvale.com`."),
 		"dns_record": schema.SingleNestedAttribute{Computed: true, Description: "The DNS record you create for the custom domain, in your own DNS (null without a domain). Status Vale does not manage DNS.", Attributes: map[string]schema.Attribute{
@@ -47,7 +49,7 @@ func productComputedAttrs() map[string]schema.Attribute {
 
 var productObjectTypes = map[string]attr.Type{
 	"id": types.StringType, "name": types.StringType, "slug": types.StringType, "address": types.StringType, "description": types.StringType, "domain": types.StringType,
-	"probe_rules": types.ObjectType{AttrTypes: probeRulesTypes}, "url": types.StringType, "address_url": types.StringType,
+	"probe_rules": types.ObjectType{AttrTypes: probeRulesTypes}, "logo_url": types.StringType, "website_url": types.StringType, "url": types.StringType, "address_url": types.StringType,
 	"dns_record": types.ObjectType{AttrTypes: dnsTypes}, "domain_registration": types.ObjectType{AttrTypes: registrationTypes},
 }
 

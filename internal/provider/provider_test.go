@@ -79,6 +79,8 @@ func TestProductLifecycle(t *testing.T) {
   description = "Status of Acme Games"
   address     = "acme-status"
   probe_rules = { confirmations = 5 }
+  logo_url    = "https://acme.example/brand/mark.svg"
+  website_url = "https://acme.example"
 }`),
 				ConfigPlanChecks: resource.ConfigPlanChecks{PreApply: []plancheck.PlanCheck{plancheck.ExpectResourceAction("statusvale_product.p", plancheck.ResourceActionUpdate)}},
 				Check: resource.ComposeAggregateTestCheckFunc(
@@ -86,6 +88,20 @@ func TestProductLifecycle(t *testing.T) {
 					resource.TestCheckResourceAttr("statusvale_product.p", "address", "acme-status"),
 					resource.TestCheckResourceAttr("statusvale_product.p", "probe_rules.confirmations", "5"),
 					resource.TestCheckResourceAttr("statusvale_product.p", "address_url", "https://acme-status.statusvale.test"),
+					resource.TestCheckResourceAttr("statusvale_product.p", "logo_url", "https://acme.example/brand/mark.svg"),
+					resource.TestCheckResourceAttr("statusvale_product.p", "website_url", "https://acme.example"),
+				),
+			},
+			{ // removing the arguments removes the logo and the link
+				Config: cfg(f, `resource "statusvale_product" "p" {
+  name        = "Acme Games Status"
+  description = "Status of Acme Games"
+  address     = "acme-status"
+  probe_rules = { confirmations = 5 }
+}`),
+				Check: resource.ComposeAggregateTestCheckFunc(
+					resource.TestCheckNoResourceAttr("statusvale_product.p", "logo_url"),
+					resource.TestCheckNoResourceAttr("statusvale_product.p", "website_url"),
 				),
 			},
 			{ResourceName: "statusvale_product.p", ImportState: true, ImportStateVerify: true},

@@ -4,6 +4,10 @@ resource "statusvale_product" "acme_games" {
 
   # How many failed checks in a row turn a probe location down (1 to 10, default 2).
   probe_rules = { confirmations = 3 }
+
+  # Shown in the page header: the logo, and a "Back to <host>" link to your own site.
+  logo_url    = "https://acme.example/brand/mark.svg"
+  website_url = "https://acme.example"
 }
 
 output "status_page_url" {

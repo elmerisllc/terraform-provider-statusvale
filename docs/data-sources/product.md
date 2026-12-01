@@ -39,8 +39,10 @@ output "status_page_url" {
 - `domain` (String) Custom domain, null when there is none.
 - `domain_registration` (Attributes) Registration of the custom domain (null without a domain). (see [below for nested schema](#nestedatt--domain_registration))
 - `name` (String) Display name.
+- `logo_url` (String) https URL of the page logo, null when there is none.
 - `probe_rules` (Attributes) The page's status rule for probe-driven services. (see [below for nested schema](#nestedatt--probe_rules))
 - `url` (String) The page's URL: the custom domain once it is active, else the address.
+- `website_url` (String) https URL of the website the page links back to, null when there is none.
 
 <a id="nestedatt--dns_record"></a>
 ### Nested Schema for `dns_record`

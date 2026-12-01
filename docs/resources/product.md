@@ -19,6 +19,10 @@ resource "statusvale_product" "acme_games" {
 
   # How many failed checks in a row turn a probe location down (1 to 10, default 2).
   probe_rules = { confirmations = 3 }
+
+  # Shown in the page header: the logo, and a "Back to <host>" link to your own site.
+  logo_url    = "https://acme.example/brand/mark.svg"
+  website_url = "https://acme.example"
 }
 
 output "status_page_url" {
@@ -39,6 +43,8 @@ output "status_page_url" {
 
 - `address` (String) Default address: the page is live at `https://<address>.statusvale.com` (3 to 40 lowercase letters, digits and hyphens, no double hyphen, not a reserved name). Default: the slug, with a random suffix when it is taken. A new address is live at once and the old one stops working.
 - `description` (String) Short description shown on the page (up to 2000 characters).
+- `logo_url` (String) https URL of the page logo (png, jpg, svg or webp, up to 2,048 characters, no credentials). Shown before the page name. Use an image that reads on both the light and the dark theme. Remove the argument to remove the logo.
+- `website_url` (String) https URL of your own website (up to 2,048 characters, no credentials). The page shows a "Back to <host>" link to it. Remove the argument to remove the link.
 - `probe_rules` (Attributes) How probes decide the status of the page's probe-driven services (`status_source = "probes"`). (see [below for nested schema](#nestedatt--probe_rules))
 - `slug` (String) Short name used in API paths (lowercase letters, digits and hyphens, 1 to 40 characters). Default: derived from `name`. It cannot be changed: a new slug replaces the product.
 

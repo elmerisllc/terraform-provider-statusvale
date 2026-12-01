@@ -212,6 +212,8 @@ type Product struct {
 	AddressURL         string              `json:"address_url"`
 	Domain             *string             `json:"domain"`
 	ProbeRules         ProbeRules          `json:"probe_rules"`
+	LogoURL            *string             `json:"logo_url"`
+	WebsiteURL         *string             `json:"website_url"`
 	DomainRegistration *DomainRegistration `json:"domain_registration"`
 	DNS                *DNSRecord          `json:"dns"`
 }
